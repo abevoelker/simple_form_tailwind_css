@@ -145,7 +145,7 @@ If you're using the [tailwindcss-rails gem][] with its `tailwindcss:build` and `
 ```ruby
 # lib/tasks/tailwindcss.rake
 
-TAILWIND_COMPILE_COMMAND = "#{RbConfig.ruby} #{Pathname.new(__dir__).to_s}/../../exe/tailwindcss -i '#{Rails.root.join("app/assets/stylesheets/application.tailwind.css")}' -o '#{Rails.root.join("app/assets/builds/tailwind.css")}' -c '#{Rails.root.join("config/tailwind.config.js")}' --minify"
+TAILWIND_COMPILE_COMMAND = "#{RbConfig.ruby} #{Gem.bin_path('tailwindcss-rails', 'tailwindcss')} -i '#{Rails.root.join("app/assets/stylesheets/application.tailwind.css")}' -o '#{Rails.root.join("app/assets/builds/tailwind.css")}' -c '#{Rails.root.join("config/tailwind.config.js")}' --minify"
 SIMPLE_FORM_TAILWIND_GEMDIR = `bundle show simple_form_tailwind_css`
 
 Rake::Task["tailwindcss:build"].clear
